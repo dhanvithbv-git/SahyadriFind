@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SahyadriFind | Campus Lost & Found</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <div class="logo">Sahyadri<span>Find.</span></div>
+    <p>SAHYADRI COLLEGE OF ENGINEERING & MANAGEMENT</p>
+</header>
+
+<section class="hero">
+    <div>
+        <p class="tag">YOUR CAMPUS. YOUR COMMUNITY.</p>
+        <h1>Lost something?<br>Let's find it.</h1>
+        <p class="subtitle">
+            A dedicated lost and found platform for the Sahyadri student community.
+        </p>
+
+        <button onclick="openForm('Lost')">Report Lost Item</button>
+        <button class="secondary" onclick="openForm('Found')">Report Found Item</button>
+    </div>
+</section>
+
+<main>
+    <section class="stats">
+        <div class="stat-card">
+            <h2 id="total">0</h2>
+            <p>Total Reports</p>
+        </div>
+        <div class="stat-card">
+            <h2 id="lost">0</h2>
+            <p>Lost Items</p>
+        </div>
+        <div class="stat-card">
+            <h2 id="found">0</h2>
+            <p>Found Items</p>
+        </div>
+        <div class="stat-card">
+            <h2 id="returned">0</h2>
+            <p>Returned</p>
+        </div>
+    </section>
+
+    <section class="items-section">
+        <h2>Recently Reported Items</h2>
+
+        <div class="filters">
+            <input
+                type="text"
+                id="search"
+                placeholder="Search items..."
+                oninput="loadItems()"
+            >
+
+            <select id="type" onchange="loadItems()">
+                <option value="">All Reports</option>
+                <option value="Lost">Lost</option>
+                <option value="Found">Found</option>
+            </select>
+
+            <select id="category" onchange="loadItems()">
+                <option value="">All Categories</option>
+                <option>Electronics</option>
+                <option>Documents</option>
+                <option>Accessories</option>
+                <option>Books</option>
+                <option>Others</option>
+            </select>
+        </div>
+
+        <div id="items" class="items-grid">
+            <p>Loading reports...</p>
+        </div>
+    </section>
+</main>
+
+<div id="formModal" class="modal">
+    <div class="modal-content">
+        <button class="close" onclick="closeForm()">×</button>
+
+        <h2 id="formTitle">Report Item</h2>
+
+        <form id="reportForm" enctype="multipart/form-data">
+            <input type="hidden" id="itemType">
+
+            <label>Item Name</label>
+            <input id="itemName" required placeholder="e.g. Samsung Earbuds">
+
+            <label>Category</label>
+            <select id="itemCategory" required>
+                <option value="">Select category</option>
+                <option>Electronics</option>
+                <option>Documents</option>
+                <option>Accessories</option>
+                <option>Books</option>
+                <option>Others</option>
+            </select>
+
+            <label>Location</label>
+            <input id="location" required placeholder="e.g. College Library">
+
+            <label>Description</label>
+            <textarea id="description" required placeholder="Describe the item..."></textarea>
+
+            <label>Upload Item Photo (Optional)</label>
+            <input
+                type="file"
+                id="photo"
+                accept="image/png,image/jpeg,image/webp"
+            >
+            <small>JPG, PNG or WEBP. Maximum size: 5 MB.</small>
+
+            <label>Contact Number</label>
+            <input id="contact" type="tel" required placeholder="Your contact number">
+
+            <button type="submit">Submit Report</button>
+        </form>
+    </div>
+</div>
+<footer class="site-footer">
+    <h3>SahyadriFind</h3>
+    <p>Helping Sahyadri students reconnect with their lost belongings.</p>
+    <p>Built for Sahyadri College of Engineering & Management, Mangaluru.</p>
+    <small>© 2026 SahyadriFind. All rights reserved.</small>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

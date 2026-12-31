@@ -1,0 +1,13 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Database
+database.db
+
+# Uploaded photos
+static/uploads/*
+!static/uploads/.gitkeep
+
+# Environment files
+.env
